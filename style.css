@@ -127,6 +127,7 @@ figure{margin:0}figcaption{margin-top:18px;color:var(--soft);max-width:52ch}figc
 .ph.mid{width:37%;transform:none;z-index:1;margin-inline:-3.5%}
 
 .new{background:var(--fade),radial-gradient(60vw 46vw at 22% 40%,#6b4a12 0,#6b4a1200 72%),radial-gradient(50vw 40vw at 92% 60%,#8d1644 0,#8d164400 70%)}.new .pair{margin-top:0}
+.news{margin:0;padding:0;list-style:none;display:grid;gap:12px}.news li{position:relative;padding-left:26px}.news li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--rose)}.since{margin:0 0 24px}
 .details dl{margin:clamp(28px,4vw,56px) 0 0}
 .details dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 40px;padding:28px 0;border-top:1px solid var(--line)}
 dt{font-size:clamp(24px,2.5vw,34px);font-stretch:125%;font-weight:680;line-height:1.1}

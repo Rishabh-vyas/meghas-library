@@ -3,9 +3,11 @@ const $ = (id) => document.getElementById(id);
 document.querySelectorAll('[data-apk]').forEach((link) => (link.href = APK));
 fetch(APK.replace(/[^/]+$/, `latest.json?v=${Date.now()}`))
   .then((answer) => (answer.ok ? answer.json() : Promise.reject()))
-  .then(({ version, size }) => {
+  .then(({ version, size, notes }) => {
     document.querySelectorAll('[data-version]').forEach((at) => (at.textContent = version));
     document.querySelectorAll('[data-size]').forEach((at) => (at.textContent = `${Math.round(size / 1e6)} MB`));
+    if (!notes?.length) return;
+    $('news').replaceChildren(...notes.map((note) => Object.assign(document.createElement('li'), { textContent: note })));
   })
   .catch(() => {});
 
