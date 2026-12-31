@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Megha’s Library: MBBS books and notes app for Android</title>
+<meta name="description" content="An Android app for MBBS books and notes. Sort your PDFs, write on them with a pen, ask them questions and revise from them.">
+<meta name="theme-color" content="#0c0610">
+<link rel="canonical" href="https://rishabh-vyas.github.io/meghas-library/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rishabh-vyas.github.io/meghas-library/">
+<meta property="og:title" content="Megha’s Library">
+<meta property="og:description" content="Every MBBS book and note in one place, on your Android tablet and phone.">
+<meta property="og:image" content="https://rishabh-vyas.github.io/meghas-library/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Megha’s Library","alternateName":"Megha's Library","url":"https://rishabh-vyas.github.io/meghas-library/","image":"https://rishabh-vyas.github.io/meghas-library/img/share.jpg","operatingSystem":"Android 7.0 or newer","applicationCategory":"EducationalApplication","description":"An Android app for MBBS books and notes. Sort your PDFs, write on them with a pen, ask them questions and revise from them.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<link rel="icon" type="image/webp" href="img/heart.webp">
+<link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <a class="brand" href="#top"><img src="img/heart.webp" alt="" width="40" height="40">Megha’s Library</a>
+  <nav aria-label="Sections">
+    <a href="#library">Library</a><a href="#write">Write</a><a href="#ask">Ask</a><a href="#revise">Revise</a><a href="#details">Details</a>
+  </nav>
+  <a class="btn small" href="#download">Download</a>
+  <button class="more" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14M5 15.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</header>
+<div class="menu" id="menu" popover>
+  <a href="#library"><img src="img/spine.webp" alt="" width="48" height="48">Library</a>
+  <a href="#write"><img src="img/dna.webp" alt="" width="48" height="48">Write</a>
+  <a href="#ask"><img src="img/brain.webp" alt="" width="48" height="48">Ask</a>
+  <a href="#revise"><img src="img/capsule.webp" alt="" width="48" height="48">Revise</a>
+  <a href="#new"><img src="img/virus.webp" alt="" width="48" height="48">What is new</a>
+  <a href="#details"><img src="img/cell.webp" alt="" width="48" height="48">Details</a>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="words">
+    <h1>Megha’s Library</h1>
+    <p class="lead">Every MBBS book and note in one place. Write on the pages, ask them questions, and revise from them.</p>
+    <div class="row">
+      <a class="btn" data-apk>Download for Android</a>
+      <a class="btn soft" href="#write">Try the pen here</a>
+    </div>
+    <p class="fine">Version <span data-version>1.2.0</span>, <span data-size>51 MB</span>, for Android tablets and phones. <a href="#new">See what is new</a></p>
+  </div>
+  <div class="stage" id="stage">
+    <img class="organ o1" data-deep="26" src="img/heart.webp" alt="" width="720" height="720">
+    <div class="tab tilt"><img src="img/home.webp" alt="The home screen on a tablet: the book to go on with, what to revise today, and the subjects" width="1600" height="1068"></div>
+    <div class="ph hand"><img src="img/phone-home.webp" alt="The home screen on a phone" width="640" height="1376"></div>
+    <img class="organ o2" data-deep="46" src="img/dna.webp" alt="" width="720" height="720">
+    <img class="organ o3" data-deep="60" src="img/capsule.webp" alt="" width="720" height="720">
+    <img class="organ o4" data-deep="36" src="img/virus.webp" alt="" width="720" height="720">
+  </div>
+</section>
+
+<section class="library" id="library">
+  <div class="wrap lib">
+    <div>
+      <h2>Drop in a PDF and it finds its own shelf</h2>
+      <p>The app reads the first pages, works out the subject and the chapter, and files the PDF there. All 15 MBBS subjects are ready, from first prof to final, and you can add your own.</p>
+      <div class="picks" id="picks" role="group" aria-label="Choose a subject"></div>
+    </div>
+    <div class="show" aria-live="polite">
+      <img id="organ" src="img/spine.webp" alt="" width="720" height="720">
+      <div><h3 id="sname">Anatomy</h3><p id="sprof">First prof</p><ul id="chapters"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="write" id="write">
+  <div class="wrap">
+    <div class="head">
+      <h2>Write on it like paper</h2>
+      <p>This is a real book, Gray’s Anatomy from 1918. Turn the pages, pick a pen and draw on them. In the app the original PDF is always kept as it was, so you can go back to it at any time.</p>
+    </div>
+    <div class="tab desk" id="reader" role="group" aria-label="PDF reader">
+      <div class="bar">
+        <div><b>Nerves of the arm</b><span id="where" aria-live="polite"></span></div>
+        <div class="seg" id="seg"><button type="button" aria-pressed="false">One page</button><button type="button" aria-pressed="true">Two pages</button></div>
+        <div class="acts"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="view" id="view"><div class="spread" id="spread"></div></div>
+      <button class="turn prev" id="prev" type="button" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="turn next" id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pens" id="pens" role="group" aria-label="Pens"></div>
+    </div>
+    <div class="pair">
+      <figure><div class="tab"><picture><source media="(max-width:680px)" srcset="img/m-editor.webp" width="720" height="1012"><img loading="lazy" src="img/editor.webp" alt="The editor in the app, with the pen tray below and the colours at the side" width="1600" height="1068"></picture></div>
+      <figcaption><b>A full pen tray</b>Pens, pencil, highlighters, eraser and ruler. Press harder for a thicker line. Hold still and a rough circle becomes a clean one.</figcaption></figure>
+      <figure><div class="tab"><picture><source media="(max-width:680px)" srcset="img/m-rough.webp" width="720" height="1012"><img loading="lazy" src="img/rough.webp" alt="A book page with an empty rough page beside it, where the diagram is drawn again" width="1600" height="1068"></picture></div>
+      <figcaption><b>A rough page beside every page</b>Draw the diagram again from memory, right next to the book. It is saved with that page.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap split">
+    <div>
+      <h2>Ask your own books</h2>
+      <p>Type or speak, in Hindi or English. The answer comes only from your PDFs, and every fact carries its page number. Tap the number and the page opens beside it.</p>
+      <p>Scanned pages work too. The app reads the words in them, in English and in Hindi, and it can read the answer aloud.</p>
+      <p class="note">AI can make mistakes. The page is there so you can check.</p>
+    </div>
+    <div class="tab big"><picture><source media="(max-width:680px)" srcset="img/m-ask.webp" width="720" height="1260"><img loading="lazy" src="img/ask.webp" alt="A question about the axillary nerve, its answer with page numbers, and the page it came from" width="1600" height="1068"></picture></div>
+  </div>
+</section>
+
+<section class="revise" id="revise">
+  <div class="wrap">
+    <div class="head">
+      <h2>A wrong answer that teaches you</h2>
+      <p>Choose the pages, and the app makes MCQs from them, 10 to 50 or your own number. Pick a wrong option and it tells you why that one is not the answer. Try it.</p>
+    </div>
+    <div class="quiz" id="quiz"></div>
+    <div class="trio">
+      <figure><div class="tab"><picture><source media="(max-width:1200px)" srcset="img/m-notes.webp" width="720" height="1012"><img loading="lazy" src="img/notes.webp" alt="Short notes beside the page they came from" width="1600" height="1068"></picture></div><figcaption><b>Short notes</b>In English or Hindi, with the page for every point.</figcaption></figure>
+      <figure><div class="tab"><picture><source media="(max-width:1200px)" srcset="img/m-cards.webp" width="720" height="1012"><img loading="lazy" src="img/cards.webp" alt="A flashcard with question and answer side by side" width="1600" height="1068"></picture></div><figcaption><b>Flashcards</b>A card you knew comes back after 1, 3, 7 and then 16 days.</figcaption></figure>
+      <figure><div class="tab"><picture><source media="(max-width:1200px)" srcset="img/m-stickers.webp" width="720" height="1012"><img loading="lazy" src="img/stickers.webp" alt="Pages with exam stickers, and the button that makes a Revision PDF" width="1600" height="1068"></picture></div><figcaption><b>Revision PDF</b>Put IMP, PYQ or LAQ on a question. All of them come together in one PDF.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="both">
+  <div class="wrap split rev">
+    <div class="duo">
+      <div class="tab"><img loading="lazy" src="img/reader.webp" alt="Two pages of the book on a tablet" width="1600" height="1068"></div>
+      <div class="ph"><img loading="lazy" src="img/phone-reader.webp" alt="The same page with the same marks on a phone" width="640" height="1376"></div>
+    </div>
+    <div class="phones">
+      <div class="ph"><img loading="lazy" src="img/phone-library.webp" alt="The library on a phone" width="640" height="1376"></div>
+      <div class="ph mid"><img loading="lazy" src="img/phone-home.webp" alt="The home screen on a phone" width="640" height="1376"></div>
+      <div class="ph"><img loading="lazy" src="img/phone-reader.webp" alt="A page with marks on a phone" width="640" height="1376"></div>
+    </div>
+    <div>
+      <h2>Start on the tablet, go on with the phone</h2>
+      <p>Sign in on both. Your PDFs, your marks, your place in the book and your cards are the same on each.</p>
+      <p>On the tablet two pages lie open side by side. On the phone the same page fits in one hand, with night pages for late hours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="new" id="new">
+  <div class="wrap">
+    <div class="head">
+      <h2>New in version 1.2.0</h2>
+      <p>Every colour for pens, markers and shapes, also one you mix yourself, and a scale with − and + for how thick they write. Since version 1.1.0 the app also has these two:</p>
+    </div>
+    <div class="pair">
+      <figure><div class="tab"><picture><source media="(max-width:680px)" srcset="img/m-night.webp" width="720" height="1012"><img loading="lazy" src="img/night.webp" alt="Two scanned pages at night: black paper, white letters, and nerves that are still yellow" width="1600" height="1068"></picture></div>
+      <figcaption><b>Night pages keep their colours</b>The paper turns black, and the pictures stay true. Yellow nerves are yellow and red arteries are red, on scanned books too.</figcaption></figure>
+      <figure><div class="tab"><picture><source media="(max-width:680px)" srcset="img/m-update.webp" width="720" height="1012"><source media="(max-width:1000px)" srcset="img/t-update.webp" width="1000" height="667"><img loading="lazy" src="img/update.webp" alt="The app offers a new version, says what is new, and has an Update now button" width="1600" height="1068"></picture></div>
+      <figcaption><b>The app updates itself</b>A new version shows up on the home screen. One tap downloads and installs it, right inside the app.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="details" id="details">
+  <div class="wrap">
+    <h2>Everything it does</h2>
+    <dl id="list"></dl>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <div class="wrap getin">
+    <div>
+      <h2>Put it on your tablet</h2>
+      <a class="btn dark" data-apk>Download the app,&nbsp;<span data-size>51 MB</span></a>
+      <p>Android 7.0 or newer, on a 64-bit ARM device. Almost every tablet and phone of the last few years is one.</p>
+      <p><b>You need an account.</b> The app opens with a login, and new sign-ups are closed. It works for people who were given one.</p>
+    </div>
+    <ol>
+      <li><b>Open this page on the tablet</b>and tap the download button.</li>
+      <li><b>Tap the downloaded file.</b>If Android asks, allow your browser to install apps.</li>
+      <li><b>Choose Install.</b>Android may warn you, because the app is not from the Play Store.</li>
+      <li><b>Sign in.</b>Your library is there, and later versions come to you inside the app. If you have version 1.0.0, install this one over it once.</li>
+    </ol>
+    <img class="gheart" src="img/heart.webp" alt="" width="720" height="720" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Megha’s Library, made for one MBBS student.</p>
+  <p>The book in the pictures is Gray’s Anatomy, 1918, which is free of copyright. In the app, questions go to Google’s free AI, which may use them to improve its products, so keep patient records out of the app. The app is a study aid, not medical advice.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
